@@ -116,7 +116,7 @@ export function periodLabel(period, now = new Date()) {
     end.setDate(start.getDate() + 6);
     const a = start.toLocaleDateString(undefined, { month: "short", day: "numeric" });
     const b = end.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-    return `Week of ${a} – ${b}`;
+    return `${a} – ${b}`;
   }
   if (period === "month") {
     return start.toLocaleDateString(undefined, { month: "long", year: "numeric" });

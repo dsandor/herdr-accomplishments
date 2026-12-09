@@ -234,14 +234,13 @@ function iconBtn(id, label, child, onClick, opts = {}) {
     .child(child);
 }
 
-function pill(id, label, active, onClick) {
+function segment(id, label, active, onClick) {
   const t = theme();
-  return h_flex().id(id).h(26).px(10).items_center().rounded_full().flex_none().cursor_pointer()
+  return h_flex().id(id).h(24).px(10).items_center().rounded(6).flex_none().cursor_pointer()
     .text_size(11.5).font_medium()
-    .bg(active ? t.accent : t.raised)
+    .bg(active ? t.accent : "#00000000")
     .text_color(active ? (t.accent_foreground ?? t.solid_foreground ?? "#ffffff") : t.muted)
-    .border_1().border_color(active ? t.accent : t.border)
-    .hover((s) => s.opacity(0.9))
+    .hover((s) => s.bg(active ? t.accent : t.hover).text_color(active ? (t.accent_foreground ?? "#ffffff") : t.foreground))
     .on_mouse_down("left", (_e, cx) => cx.stop_propagation())
     .on_click(onClick)
     .child(label);
@@ -853,28 +852,31 @@ export default class Accomplishments extends View {
           .child(
             h_flex().h(30).p(2).gap(2).items_center().rounded(9).flex_none()
               .bg(t.raised).border_1().border_color(t.border)
-              .child(pill("period-day", "Day", period === "day", () => { setShared(PERIOD_KEY, "day"); }))
-              .child(pill("period-week", "Week", period === "week", () => { setShared(PERIOD_KEY, "week"); }))
-              .child(pill("period-month", "Month", period === "month", () => { setShared(PERIOD_KEY, "month"); })),
+              .child(segment("period-day", "Day", period === "day", () => { setShared(PERIOD_KEY, "day"); }))
+              .child(segment("period-week", "Week", period === "week", () => { setShared(PERIOD_KEY, "week"); }))
+              .child(segment("period-month", "Month", period === "month", () => { setShared(PERIOD_KEY, "month"); })),
           )
           .when(Boolean(overlay), (el) => el.child(
             iconBtn("wins-close", "Close", div().text_size(14).child("×"), () => setPanelOpen(false), { px: 6 }),
           )),
       )
       .child(
-        v_flex().px(12).pt(11).pb(hasItems || this.selectMode ? 9 : 11).gap(9).flex_none()
+        v_flex().px(12).pt(11).pb(hasItems || this.selectMode ? 9 : 11).gap(8).flex_none()
           .border_b(1).border_color(t.border)
           .child(
-            h_flex().items_center().gap(8)
+            h_flex().w_full().items_center().gap(8)
               .child(div().size(10).rounded_full().bg(space ? spaceFill(t, space.id) : t.dim).flex_none())
-              .child(div().flex_1().text_size(12).text_color(t.dim)
-                .child(`${showAll ? "All spaces" : (space ? space.name : "No space")} · ${label}`))
+              .child(div().flex_1().min_w(0).text_size(12).text_color(t.dim).truncate()
+                .child(showAll ? "All spaces" : (space ? space.name : "No space selected")))
               .child(
-                h_flex().h(30).p(2).gap(2).items_center().rounded(9).flex_none()
+                h_flex().id("wins-scope").h(30).p(2).gap(2).items_center().rounded(9).flex_none()
                   .bg(t.raised).border_1().border_color(t.border)
-                  .child(pill("scope-space", "Space", !showAll, () => { setShared(SHOW_ALL_KEY, false); }))
-                  .child(pill("scope-all", "All", showAll, () => { setShared(SHOW_ALL_KEY, true); })),
+                  .child(segment("scope-space", "Space", !showAll, () => { setShared(SHOW_ALL_KEY, false); }))
+                  .child(segment("scope-all", "All", showAll, () => { setShared(SHOW_ALL_KEY, true); })),
               ),
+          )
+          .child(
+            div().w_full().min_w(0).text_size(11).text_color(t.dim).truncate().child(label),
           )
           .when(hasItems || this.selectMode || composing, (el) => el.child(
             h_flex().gap(6).items_center()

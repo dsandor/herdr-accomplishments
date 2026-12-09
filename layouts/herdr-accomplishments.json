@@ -316,6 +316,21 @@
               }
             },
             {
+              "id": "notes-toggle",
+              "type": "block",
+              "size": {
+                "px": 110
+              },
+              "min": 96,
+              "max": 140,
+              "content": {
+                "mod": "notes",
+                "props": {
+                  "role": "toggle"
+                }
+              }
+            },
+            {
               "id": "accomplishments-toggle",
               "type": "block",
               "size": {
@@ -335,7 +350,7 @@
         {
           "id": "work-body",
           "type": "row",
-          "resizable": false,
+          "resizable": true,
           "children": [
             {
               "id": "sheet-left-margin",
@@ -344,7 +359,10 @@
                 "px": 8
               },
               "hidden": true,
-              "children": []
+              "children": [],
+              "min": 8,
+              "max": 8,
+              "resizable": false
             },
             {
               "id": "sheet",
@@ -440,14 +458,31 @@
               }
             },
             {
+              "id": "notes-panel",
+              "type": "block",
+              "hidden": true,
+              "size": {
+                "px": 360
+              },
+              "min": 320,
+              "max": 720,
+              "background": "chrome",
+              "content": {
+                "mod": "notes",
+                "props": {
+                  "bare": true
+                }
+              }
+            },
+            {
               "id": "accomplishments-panel",
               "type": "block",
               "hidden": true,
               "size": {
                 "px": 360
               },
-              "min": 280,
-              "max": 560,
+              "min": 320,
+              "max": 720,
               "background": "chrome",
               "content": {
                 "mod": "accomplishments",
@@ -462,9 +497,18 @@
               "size": {
                 "px": 8
               },
-              "children": []
+              "children": [],
+              "min": 8,
+              "max": 8,
+              "resizable": false
             }
-          ]
+          ],
+          "divider": {
+            "width": 1,
+            "color": "border",
+            "hover": "accent",
+            "active": "accent"
+          }
         },
         {
           "id": "work-bottom",

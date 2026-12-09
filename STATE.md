@@ -25,6 +25,7 @@ Modeled on [herdr-notes](https://github.com/dsandor/herdr-notes). Herdr desktop 
 | Local markdown storage | **done** | `appHome()/data/accomplishments/*.md` |
 | Split Export all / report / selected | **done** | |
 | README install instructions | **done** | `README.md`, `scripts/install.py`, `RECIPE.md` |
+| Add-to-wins skill across harnesses | **done** | Installed into Claude/Grok/OpenCode/Cursor/agents/Herdr; invokes only when `HC_TERMINAL_ID` is set |
 | No secrets / personal paths in repo | **done** | `.gitignore`; keys.json is shortcuts only |
 
 ## What was implemented
@@ -38,8 +39,11 @@ mods/accomplishments/trash.svg
 mods/accomplishments/preview.svg
 layouts/herdr-accomplishments.json
 keys.json
+skills/add-to-wins/SKILL.md
+skills/add-to-wins/scripts/add_win.py
 scripts/install.py
 scripts/test_storage.py
+scripts/test_add_win.py
 README.md
 RECIPE.md
 LICENSE

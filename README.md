@@ -16,6 +16,7 @@ A [Herdr](https://herdr.dev/) UI mod that adds a **Wins panel** on the right sid
 - **Hide** items from reports without deleting them
 - **Split Export** for all items, this period’s report, or a selected subset
 - **Local storage** as markdown files under the Herdr app home (`data/accomplishments/*.md`)
+- **Add to my wins skill** — say “add to my wins” in an agent **running inside Herdr**; install copies the skill into Claude Code, Grok, OpenCode, and Cursor so they see it there, but it only runs when `HC_TERMINAL_ID` is set
 
 ## Requirements
 
@@ -30,9 +31,7 @@ Paste this into an agent running in Herdr (or any coding agent with access to th
 
 ```text
 Read ~/.config/herdr-app/AGENTS.md, then add this mod from the herdr-accomplishments repo:
-copy mods/accomplishments into ~/.config/herdr-app/mods/accomplishments,
-copy layouts/herdr-accomplishments.json into ~/.config/herdr-app/layouts/,
-merge keys.json into ~/.config/herdr-app/keys.json without overwriting existing shortcuts,
+run python3 scripts/install.py from the clone,
 run herdr-app check mods/accomplishments, then switch to the Herdr Accomplishments layout.
 ```
 
@@ -49,6 +48,7 @@ Options:
 ```sh
 python3 scripts/install.py --no-layout   # mod only (window overlay via shortcut)
 python3 scripts/install.py --no-keys     # do not touch keys.json
+python3 scripts/install.py --no-skills   # skip copying the add-to-wins skill into AI harnesses
 python3 scripts/install.py --home /path  # custom HERDR_APP_HOME
 ```
 
@@ -63,7 +63,8 @@ python3 scripts/install.py --home /path  # custom HERDR_APP_HOME
 cd ~/.config/herdr-app && herdr-app check mods/accomplishments
 ```
 
-5. In Herdr, switch layout with **ctrl-shift-l** → **Herdr Accomplishments**
+5. Copy `skills/add-to-wins/` into each harness that exists on this machine (`~/.claude/skills/`, `~/.grok/skills/`, `~/.config/opencode/skills/`, `~/.cursor/skills/`, `~/.agents/skills/`, and `~/.config/herdr-app/skills/`)
+6. In Herdr, switch layout with **ctrl-shift-l** → **Herdr Accomplishments**
 
 ## Usage
 
@@ -81,6 +82,7 @@ cd ~/.config/herdr-app && herdr-app check mods/accomplishments
 | Export all | Primary **Export all** segment |
 | Export report | Chevron → **Export report** |
 | Export selection | Chevron → **Export selection**; card checkboxes appear |
+| Add from an agent | In a **Herdr** agent pane, say **add to my wins** or `/add-to-wins` (skipped in standalone Claude / Grok / OpenCode / Cursor) |
 
 Without the layout, `ctrl-shift-a` / `mod.open {name: accomplishments}` opens the panel as a floating window.
 
@@ -116,6 +118,7 @@ No accounts, no network calls, no telemetry from this mod. Do not commit your `d
 
 ```sh
 python3 scripts/test_storage.py
+python3 scripts/test_add_win.py
 # after copying into the Herdr home:
 herdr-app check ~/.config/herdr-app/mods/accomplishments
 ```

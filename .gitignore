@@ -7,6 +7,8 @@ mods/**/gpui-kit.d.ts
 mods/**/jsconfig.json
 mods/**/herdr.d.ts
 node_modules/
+__pycache__/
+*.pyc
 .cache/
 dist/
 build/

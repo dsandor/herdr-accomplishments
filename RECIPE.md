@@ -25,6 +25,7 @@ A right-side Wins panel for the Herdr desktop app. The person logs markdown acco
 - **Split Export**: primary segment exports the current mode; chevron menu switches **Export all**, **Export report**, **Export selection**.
 - **ctrl-shift-a**: `accomplishments.toggle`. **ctrl-r** while the mod has focus: refresh.
 - Storage: `appHome()/data/accomplishments/<id>.md` with YAML-like frontmatter + markdown body.
+- **add-to-wins skill**: `scripts/install.py` copies `skills/add-to-wins/` into Herdr plus any of `~/.claude/skills`, `~/.grok/skills`, `~/.config/opencode/skills`, `~/.cursor/skills`, `~/.agents/skills` that exist, and upserts a pointer in `AGENTS.local.md`. The skill and `add_win.py` only run when `HC_TERMINAL_ID` is set (this session is a Herdr terminal). Standalone harnesses skip it.
 
 ## Built from
 
@@ -33,6 +34,7 @@ A right-side Wins panel for the Herdr desktop app. The person logs markdown acco
 - `mods/accomplishments/mod.json` — place none, commands toggle/refresh/capture/ask/report, window overlay defaults.
 - `layouts/herdr-accomplishments.json` — clone of Herdr `main` with `tabs-row` (sheet-tabs + accomplishments toggle) and `accomplishments-panel` block.
 - `keys.json` — global `ctrl-shift-a` → `accomplishments.toggle`.
+- `skills/add-to-wins/` — SKILL.md + `scripts/add_win.py`; install copies it into AI harness skill folders.
 - Herdr APIs: `spaces`, `agents`, `panes`, `focused`, `theme`, `shared`/`setShared`, `layout` show/hide, `openOverlay`/`closeOverlay`, `writeTextFile`/`readTextFile`, `pickFolder`, `exec`, `hc`, `run`, `notify`, `nextCommand`, `appHome`, `checking`, `cx.write_to_clipboard`.
 - UI: `Textarea` / `TextareaState`, `TextView.markdown`, `Scrollbar`.
 
@@ -47,8 +49,9 @@ A right-side Wins panel for the Herdr desktop app. The person logs markdown acco
 
 ## Done when
 
-1. `python3 scripts/test_storage.py` passes.
+1. `python3 scripts/test_storage.py` and `python3 scripts/test_add_win.py` pass.
 2. `herdr-app check mods/accomplishments` passes after install into the Herdr home.
 3. Layout switch shows **Herdr Accomplishments**; top-right Wins toggles the right panel.
 4. Adding an item creates a file under `data/accomplishments/` and a card under a space-colored group header.
 5. Day/Week/Month and Space/All change the list. Ask pastes without submitting. Capture opens a draft. Report pastes grouped markdown. Split Export writes a markdown file.
+6. After install, `skills/add-to-wins/SKILL.md` exists in Herdr home and in each present harness skill folder. `python3 …/add_win.py --body "test" --home <tmp>` writes a valid accomplishments file when `HC_TERMINAL_ID` is set, and exits 2 without writing when it is not.
