@@ -1,0 +1,11 @@
+{
+  "global": {
+    "ctrl-shift-a": "accomplishments.toggle"
+  },
+  "mod:accomplishments": {
+    "ctrl-shift-a": "accomplishments.toggle",
+    "ctrl-r": "accomplishments.refresh",
+    "ctrl-shift-c": "accomplishments.capture",
+    "ctrl-shift-r": "accomplishments.report"
+  }
+}

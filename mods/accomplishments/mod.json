@@ -1,0 +1,35 @@
+{
+  "place": "none",
+  "title": "Accomplishments",
+  "commands": ["toggle", "refresh", "capture", "ask", "report"],
+  "overlay": {
+    "kind": "window",
+    "width": 400,
+    "height": 0.92,
+    "frame": "none",
+    "key": "herdr-accomplishments-panel",
+    "keep": true
+  },
+  "palette": [
+    {
+      "title": "Toggle accomplishments",
+      "command": "accomplishments.toggle",
+      "words": "wins log report"
+    },
+    {
+      "title": "Ask agent to summarize session",
+      "command": "accomplishments.ask",
+      "words": "distill grok claude opencode"
+    },
+    {
+      "title": "Capture agent work",
+      "command": "accomplishments.capture",
+      "words": "capture agent"
+    },
+    {
+      "title": "Paste status report",
+      "command": "accomplishments.report",
+      "words": "standup week status"
+    }
+  ]
+}
